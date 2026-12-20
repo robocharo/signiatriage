@@ -72,6 +72,18 @@ PAGES_MANIFEST = [
         "changefreq": "monthly",
     },
     {
+        "src": "staffing.html",
+        "out": "staffing/index.html",
+        "url": "/staffing/",
+        "nav": "/staffing/",
+        "title": "Supplemental Nurse & Caregiver Staffing in Minnesota | Signia Solutions",
+        "description": "On-site staffing for senior living and HCBS: RNs, LPNs, nursing assistants, med aides and caregivers from a registered Minnesota Supplemental Nursing Services Agency.",
+        "og_title": "Staffing — Nurses, Aides & Caregivers On Your Floor | Signia Solutions",
+        "og_description": "Credential-verified, background-studied staff to cover call-outs, open shifts, leaves and high-acuity stretches. On call and on site.",
+        "priority": "0.9",
+        "changefreq": "monthly",
+    },
+    {
         "src": "who-we-are.html",
         "out": "who-we-are/index.html",
         "url": "/who-we-are/",
@@ -208,7 +220,7 @@ ORGANIZATION = {
         "width": 512,
         "height": 512,
     },
-    "description": "Signia Solutions provides RN-led triage, during the day and after hours, for senior living communities and customized HCBS settings, with real-time documentation on every call.",
+    "description": "Signia Solutions provides RN-led triage and on-site supplemental staffing for senior living communities and customized HCBS settings — experienced nurses, aides and caregivers, on call and on site, with real-time documentation.",
     "telephone": "+1-763-308-3282",
     "faxNumber": "+1-612-395-5381",
     "email": "hi@signiasolutions.com",
@@ -218,6 +230,9 @@ ORGANIZATION = {
         "Registered nurse telephone triage",
         "Daytime nurse triage",
         "After-hours nurse triage",
+        "Supplemental nursing services agency",
+        "Supplemental healthcare staffing",
+        "Temporary nurse, aide and caregiver staffing",
         "Home and community-based services (HCBS)",
         "Group homes and specialized living",
         "Assisted living and memory care",
@@ -293,6 +308,43 @@ SERVICE = {
                 "Custom escalation pathways, policies and procedures",
                 "Quality reporting and analytics",
                 "Flat monthly after-hours pricing and pay-as-you-go daytime coverage",
+            ]
+        ],
+    },
+}
+
+STAFFING_SERVICE = {
+    "@type": "Service",
+    "@id": f"{SITE_URL}/staffing/#service",
+    "name": "Supplemental Healthcare Staffing",
+    "serviceType": "Supplemental nursing and caregiver staffing",
+    "provider": {"@id": f"{SITE_URL}/#organization"},
+    "areaServed": {"@type": "State", "name": "Minnesota"},
+    "audience": {
+        "@type": "Audience",
+        "audienceType": (
+            "Assisted living, memory care, nursing and boarding care homes, and "
+            "community-based care providers"
+        ),
+    },
+    "url": f"{SITE_URL}/staffing/",
+    "description": (
+        "On-site supplemental staffing from a registered Minnesota Supplemental Nursing "
+        "Services Agency: registered and licensed practical nurses, nursing assistants and "
+        "aides, medication aides, and caregivers — credential-verified and background-studied "
+        "— to cover call-outs, open shifts, leaves, high-acuity stretches and vacancies."
+    ),
+    "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Supplemental healthcare staffing",
+        "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}}
+            for n in [
+                "Registered nurse (RN) staffing",
+                "Licensed practical nurse (LPN) staffing",
+                "Certified nursing assistant and home health aide staffing",
+                "Medication aide staffing",
+                "Caregiver and direct support staffing",
             ]
         ],
     },
@@ -374,6 +426,64 @@ FAQ_ITEMS = [
     ),
 ]
 
+# Staffing-page FAQ. Separate list so the /staffing/ page carries its own FAQPage
+# schema and visible answers without competing with the triage FAQ.
+STAFFING_FAQ_ITEMS = [
+    (
+        "What kind of staff can Signia place?",
+        "Registered nurses (RNs) and licensed practical nurses (LPNs), certified nursing "
+        "assistants and home health aides, medication aides, and caregivers and direct "
+        "support staff. Every person is credential-verified and background-studied to "
+        "Minnesota requirements before they work a shift.",
+    ),
+    (
+        "Is Signia a licensed staffing agency?",
+        "Signia Solutions is a registered Minnesota Supplemental Nursing Services Agency. We "
+        "verify each clinician's license and complete the background studies your setting "
+        "requires, so the people we send meet the standards your community and the state expect.",
+    ),
+    (
+        "What settings do you staff?",
+        "Assisted living, memory care, nursing and boarding care homes, and community-based "
+        "care settings. We match the role and care level to your setting, whether you run a "
+        "single community or several buildings.",
+    ),
+    (
+        "How fast can you fill a shift?",
+        "It depends on the role, the timing and your setting, so the honest answer is to call "
+        "us and we'll tell you what we can do. We work from a pool of already-vetted staff to "
+        "match your request as quickly as we responsibly can, rather than sending the first "
+        "available name.",
+    ),
+    (
+        "Do your staff follow our policies and procedures?",
+        "Yes. Our staff work as an extension of your team, following your policies, procedures "
+        "and routines, so a shift we cover still runs the way your community runs it.",
+    ),
+    (
+        "Can we use staffing and nurse triage together?",
+        "Yes, and many communities do. The same team that answers your RN triage calls can "
+        "staff your floor, so Signia covers you on call and on site from one partner.",
+    ),
+    (
+        "How is staffing billed?",
+        "You're billed an agreed rate for the hours our staff actually work, with no "
+        "per-call or hidden fees. Contact us with your role, setting and shifts and we'll "
+        "put a quote in front of you.",
+    ),
+]
+
+
+def faqpage(canonical: str, items: list) -> dict:
+    return {
+        "@type": "FAQPage",
+        "@id": f"{canonical}#faq",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in items
+        ],
+    }
+
 
 def breadcrumb(url: str, label: str) -> dict:
     items = [
@@ -403,6 +513,7 @@ def page_jsonld(page: dict) -> str:
     page_types = {
         "/": "WebPage",
         "/nurse-triage/": "WebPage",
+        "/staffing/": "WebPage",
         "/who-we-are/": "AboutPage",
         "/careers/": "WebPage",
         "/contact/": "ContactPage",
@@ -426,34 +537,26 @@ def page_jsonld(page: dict) -> str:
 
     if url in ("/", "/nurse-triage/"):
         graph.append(SERVICE)
+    if url in ("/", "/staffing/"):
+        graph.append(STAFFING_SERVICE)
 
-    # FAQPage lives on exactly one URL. Duplicating the same Q&A set across
-    # pages competes with itself and Google treats it as a quality signal.
+    # Each FAQPage lives on exactly one URL. Duplicating the same Q&A set across
+    # pages competes with itself and Google treats it as a quality signal. The
+    # triage and staffing pages carry different question sets, so each is unique.
     if url == "/nurse-triage/":
-        graph.append(
-            {
-                "@type": "FAQPage",
-                "@id": f"{canonical}#faq",
-                "mainEntity": [
-                    {
-                        "@type": "Question",
-                        "name": q,
-                        "acceptedAnswer": {"@type": "Answer", "text": a},
-                    }
-                    for q, a in FAQ_ITEMS
-                ],
-            }
-        )
+        graph.append(faqpage(canonical, FAQ_ITEMS))
+    if url == "/staffing/":
+        graph.append(faqpage(canonical, STAFFING_FAQ_ITEMS))
 
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
 
 
-def render_faq() -> str:
+def render_faq(items: list) -> str:
     """Render the visible FAQ from the same source list that feeds FAQPage
     schema. Google requires the answer text to be present on the page; keeping
     one source of truth is what guarantees the markup never outruns the copy."""
     blocks = []
-    for q, a in FAQ_ITEMS:
+    for q, a in items:
         blocks.append(
             "        <details>\n"
             f"          <summary>{q}</summary>\n"
@@ -503,7 +606,8 @@ def build() -> int:
     written = []
     for page in PAGES_MANIFEST:
         body = (PAGES / page["src"]).read_text(encoding="utf-8").rstrip()
-        body = body.replace("<!--FAQ-->", render_faq())
+        body = body.replace("<!--FAQ-->", render_faq(FAQ_ITEMS))
+        body = body.replace("<!--FAQ-STAFFING-->", render_faq(STAFFING_FAQ_ITEMS))
         url = page["url"]
         canonical = f"{SITE_URL}/" if url == "/" else f"{SITE_URL}{url}"
         robots = (

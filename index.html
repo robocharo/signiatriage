@@ -49,7 +49,7 @@
         "width": 512,
         "height": 512
       },
-      "description": "Signia Solutions provides RN-led triage, during the day and after hours, for senior living communities and customized HCBS settings, with real-time documentation on every call.",
+      "description": "Signia Solutions provides RN-led triage and on-site supplemental staffing for senior living communities and customized HCBS settings — experienced nurses, aides and caregivers, on call and on site, with real-time documentation.",
       "telephone": "+1-763-308-3282",
       "faxNumber": "+1-612-395-5381",
       "email": "hi@signiasolutions.com",
@@ -69,6 +69,9 @@
         "Registered nurse telephone triage",
         "Daytime nurse triage",
         "After-hours nurse triage",
+        "Supplemental nursing services agency",
+        "Supplemental healthcare staffing",
+        "Temporary nurse, aide and caregiver staffing",
         "Home and community-based services (HCBS)",
         "Group homes and specialized living",
         "Assisted living and memory care",
@@ -228,6 +231,66 @@
           }
         ]
       }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://signiasolutions.com/staffing/#service",
+      "name": "Supplemental Healthcare Staffing",
+      "serviceType": "Supplemental nursing and caregiver staffing",
+      "provider": {
+        "@id": "https://signiasolutions.com/#organization"
+      },
+      "areaServed": {
+        "@type": "State",
+        "name": "Minnesota"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Assisted living, memory care, nursing and boarding care homes, and community-based care providers"
+      },
+      "url": "https://signiasolutions.com/staffing/",
+      "description": "On-site supplemental staffing from a registered Minnesota Supplemental Nursing Services Agency: registered and licensed practical nurses, nursing assistants and aides, medication aides, and caregivers — credential-verified and background-studied — to cover call-outs, open shifts, leaves, high-acuity stretches and vacancies.",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Supplemental healthcare staffing",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Registered nurse (RN) staffing"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Licensed practical nurse (LPN) staffing"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Certified nursing assistant and home health aide staffing"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Medication aide staffing"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Caregiver and direct support staffing"
+            }
+          }
+        ]
+      }
     }
   ]
 }
@@ -267,8 +330,8 @@
 <div class="announce" role="region" aria-label="Announcement">
   <div class="container announce__inner">
     <span class="announce__tag">New</span>
-    <span>We now offer <strong>daytime RN triage</strong>: on when you need it, for a fraction of an RN's wage.</span>
-    <a class="announce__link" href="/nurse-triage/#coverage">Learn more <span aria-hidden="true">&rarr;</span></a>
+    <span>We now also provide <strong>on-site staffing</strong>: our nurses, aides and caregivers on your floor when you're short.</span>
+    <a class="announce__link" href="/staffing/">Learn more <span aria-hidden="true">&rarr;</span></a>
   </div>
 </div>
 <header class="site-header">
@@ -278,7 +341,7 @@
         <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#signia-mark"></use></svg>
         <span class="brand__text">
           <span class="brand__name">Signia Solutions</span>
-          <span class="brand__tag">RN Triage, Day &amp; Night</span>
+          <span class="brand__tag">Nurse Triage &amp; Staffing</span>
         </span>
       </a>
 
@@ -286,6 +349,7 @@
         <ul class="nav__links">
           <li><a href="/#services">Services</a></li>
           <li><a href="/nurse-triage/">Nurse Triage</a></li>
+          <li><a href="/staffing/">Staffing</a></li>
           <li><a href="/who-we-are/">Who We Are</a></li>
           <li><a href="/careers/">Careers</a></li>
           <li><a href="/contact/">Contact</a></li>
@@ -314,12 +378,13 @@
     <span class="hero__aurora" aria-hidden="true"></span>
     <div class="container hero__inner">
       <div>
-        <p class="hero__badge"><span class="dot"></span> Experienced RNs · Daytime &amp; after-hours triage</p>
-        <h1><span class="hl">Daytime &amp; After-Hours</span> RN Triage For Senior Living And HCBS</h1>
+        <p class="hero__badge"><span class="dot"></span> Experienced RNs · Triage &amp; on-site staffing</p>
+        <h1><span class="hl">RN Triage &amp; Staffing</span> For Senior Living And HCBS</h1>
         <p class="hero__lede">
-          Calm, clinically sound support at every hour. Signia Solutions provides RN-led triage,
-          during the day and after hours, for senior living communities and customized HCBS
-          settings, so your staff always have a nurse to call.
+          Calm, clinically sound support whenever you're short a nurse. Signia Solutions provides
+          RN-led triage, during the day and after hours, and places experienced nurses, aides and
+          caregivers on your floor when you need coverage — so your team always has backup, on call
+          and on site.
         </p>
         <div class="btn-row">
           <a class="btn btn--primary btn--lg" href="/contact/">Talk to our team</a>
@@ -356,11 +421,10 @@
     <div class="container">
       <div class="section-intro">
         <p class="eyebrow eyebrow--center">Our services</p>
-        <h2 id="services-title">RN Triage, Day And Night</h2>
+        <h2 id="services-title">Two Ways To Cover A Nursing Gap</h2>
         <p class="lede">
-          Your staff call one line and reach an experienced registered nurse. The RN assesses
-          the person, tells staff exactly what to do next, and documents the call while it is
-          happening. Choose daytime coverage, after-hours coverage, or both.
+          When you don't have the nurse you need, Signia steps in two ways: an experienced RN on
+          the phone, or experienced staff on your floor. Use one, or both.
         </p>
       </div>
 
@@ -369,40 +433,40 @@
           <div class="service__head">
             <div class="card__icon card__icon--green"><svg aria-hidden="true" focusable="false"><use href="#i-stethoscope"></use></svg></div>
             <div>
-              <h3>Daytime Triage <span class="pill pill--new">New</span></h3>
-              <p class="service__sub">On when you need it · a fraction of RN wages</p>
+              <h3>Nurse Triage</h3>
+              <p class="service__sub">On the phone · day &amp; after-hours</p>
             </div>
           </div>
           <p>
-            Clinical backup whenever your nurse steps away: off site, in meetings or trainings,
-            covering several buildings, or busy with another resident or client. Staff get an RN's
-            judgment right away instead of waiting for a call back.
+            When a resident's or client's condition changes and no nurse is on site, your staff
+            call one line and an experienced RN assesses the person, gives clear directions and
+            documents the call in real time.
           </p>
           <p>
-            Turn it on for the days you need it and off when you don't, for a fraction of what
-            you'd pay an RN by the hour.
+            Daytime coverage for when your nurse steps away, and after-hours coverage for nights,
+            weekends and holidays. Choose one or both.
           </p>
-          <a class="link-arrow" href="/nurse-triage/#coverage">See how daytime triage works</a>
+          <a class="link-arrow" href="/nurse-triage/">See how nurse triage works</a>
         </article>
 
-        <article class="service service--night reveal">
+        <article class="service reveal">
           <div class="service__head">
-            <div class="card__icon"><svg aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></div>
+            <div class="card__icon"><svg aria-hidden="true" focusable="false"><use href="#i-users"></use></svg></div>
             <div>
-              <h3>After-Hours Triage</h3>
-              <p class="service__sub">Nights, weekends &amp; holidays</p>
+              <h3>Staffing <span class="pill pill--new">New</span></h3>
+              <p class="service__sub">On your floor · when you're short</p>
             </div>
           </div>
           <p>
-            Clinical support when the building quiets, fewer staff are on shift and on-site
-            clinical leadership has gone home, so critical decisions are never made alone.
+            When you need someone on site — an open shift, a call-out, a vacancy or a
+            high-acuity stretch — Signia places experienced, credential-verified staff on your
+            floor: RNs and LPNs, nursing assistants and aides, medication aides, and caregivers.
           </p>
           <p>
-            An RN assesses every fall, fever or sudden change, guides staff through it, and
-            escalates when needed, following your policies. Every call is documented and sent to
-            leadership, so mornings start with a complete record.
+            As a registered Minnesota Supplemental Nursing Services Agency, we verify every
+            clinician's license and complete the background studies your setting requires.
           </p>
-          <a class="link-arrow" href="/nurse-triage/#afterhours-title">See how after-hours triage works</a>
+          <a class="link-arrow" href="/staffing/">See how staffing works</a>
         </article>
       </div>
 
@@ -694,7 +758,7 @@
           <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#signia-mark"></use></svg>
           <span class="brand__text">
             <span class="brand__name">Signia Solutions</span>
-            <span class="brand__tag">RN Triage, Day &amp; Night</span>
+            <span class="brand__tag">Nurse Triage &amp; Staffing</span>
           </span>
         </a>
       </div>
@@ -703,6 +767,7 @@
         <h3>Explore</h3>
         <ul class="footer__links">
           <li><a href="/nurse-triage/">Nurse Triage</a></li>
+          <li><a href="/staffing/">Staffing</a></li>
           <li><a href="/who-we-are/">Who We Are</a></li>
           <li><a href="/careers/">Careers</a></li>
           <li><a href="/contact/">Contact</a></li>
